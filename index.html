@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Language To Avatar Translator</title>
+    <!-- MediaPipe Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+    <!-- Three.js for Digital Twin Avatar -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Sign Language Translator & Digital Twin</h1>
+            <p>Translates gestures/expressions to Text, Speech, and 3D Avatar Animation</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Side: Input (Camera) -->
+            <div class="input-section panel">
+                <h2>Live Input</h2>
+                <div class="video-container">
+                    <video class="input_video" autoplay playsinline></video>
+                    <canvas class="output_canvas" width="640" height="480"></canvas>
+                </div>
+                <div class="controls">
+                    <button id="start-btn">Start Translation</button>
+                    <button id="stop-btn">Stop</button>
+                </div>
+                <div class="status" id="status-text">Status: Waiting to start...</div>
+            </div>
+
+            <!-- Right Side: Output (Digital Twin & Text) -->
+            <div class="output-section panel">
+                <h2>Digital Twin Output</h2>
+                <!-- 3D Avatar Container -->
+                <div id="avatar-container"></div>
+                
+                <!-- Text Output -->
+                <div class="translation-box">
+                    <h3>Translated Text:</h3>
+                    <p id="translated-text">...</p>
+                </div>
+                <div class="logs">
+                    <h3>System Logs:</h3>
+                    <ul id="log-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
